@@ -571,6 +571,22 @@ public sealed class PrintPreflightValidator
             ? xDip + textWidth
             : xDip + contentWidth;
         var bottomDip = yDip + textHeight;
+
+        // The print turns the text with its frame, about the frame centre (as the
+        // barcode check above does), so a quarter-turned text is measured where it lands.
+        var quarterTurn = TransformedBoundsContract.NormalizeRotation(item.Rotation);
+        if (quarterTurn != 0)
+        {
+            var centerX = MmConverter.MmToDip(item.XMm) + widthDip / 2;
+            var centerY = MmConverter.MmToDip(item.YMm) + heightDip / 2;
+            (xDip, yDip, rightDip, bottomDip) = quarterTurn switch
+            {
+                90 => (centerX - (bottomDip - centerY), centerY + (xDip - centerX), centerX - (yDip - centerY), centerY + (rightDip - centerX)),
+                180 => (2 * centerX - rightDip, 2 * centerY - bottomDip, 2 * centerX - xDip, 2 * centerY - yDip),
+                _ => (centerX + (yDip - centerY), centerY - (rightDip - centerX), centerX + (bottomDip - centerY), centerY - (xDip - centerX))
+            };
+        }
+
         var labelWidthDip = MmConverter.MmToDip(template.WidthMm);
         var labelHeightDip = MmConverter.MmToDip(template.HeightMm);
         if (xDip >= 0 && yDip >= 0 && rightDip <= labelWidthDip && bottomDip <= labelHeightDip)

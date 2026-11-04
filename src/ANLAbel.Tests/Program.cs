@@ -255,6 +255,7 @@ var tests = new (string Name, Func<Task> Run)[]
     ("barcode HRI hide check digit does not alter modules", TestBarcodeHriHideCheckDigitDoesNotAlterModules),
     ("print preflight blocks object outside label", TestPrintPreflightBlocksObjectOutsideLabel),
     ("print preflight blocks text outside label", TestPrintPreflightBlocksTextOutsideLabel),
+    ("print preflight measures quarter-turned text where it prints", TestPrintPreflightMeasuresQuarterTurnedTextWhereItPrints),
     ("print preflight blocks undersized bound matrix barcode", TestPrintPreflightBlocksUndersizedBoundMatrixBarcode),
     ("print preflight accepts authored auto QR and blocks unreadable modules", TestPrintPreflightAutoQrUsesPhysicalMinimum),
     ("print preflight reports missing barcode binding without empty cascade", TestPrintPreflightMissingBarcodeBindingHasOneRootIssue),
@@ -3802,6 +3803,40 @@ static Task TestPrintPreflightBlocksTextOutsideLabel()
     var preflight = new PrintService().ValidateRows(template, rows);
     AssertEqual(false, preflight.IsSuccess, "Preflight must block resolved text that would be visible beyond the label on screen but clipped in print");
     AssertEqual(true, preflight.ToUserMessage().Contains("Text extends outside", StringComparison.OrdinalIgnoreCase), "Preflight should explain text exceeds label bounds");
+    return Task.CompletedTask;
+}
+
+static Task TestPrintPreflightMeasuresQuarterTurnedTextWhereItPrints()
+{
+    // A 100 x 75 design turned onto 75 x 100 stock: a long value runs down the label.
+    // Unturned, its frame would stick out on the left; turned, it lies inside.
+    LabelTemplate Turned(double yMm)
+    {
+        var template = new LabelTemplate { Name = "Turned Text Test", WidthMm = 75, HeightMm = 100, Dpi = 203 };
+        template.Objects.Add(new LabelObject
+        {
+            Type = ObjectType.Text,
+            Name = "Lot",
+            BindingExpression = "{Lot}",
+            XMm = -10.7,
+            YMm = yMm,
+            WidthMm = 48,
+            HeightMm = 6.7,
+            Rotation = 90,
+            Style = { FontSizePt = 14 }
+        });
+        return template;
+    }
+
+    var rows = new IReadOnlyDictionary<string, string>?[]
+    {
+        new Dictionary<string, string> { ["Lot"] = "1000000001 - 1000000002" }
+    };
+    var inside = new PrintService().ValidateRows(Turned(46), rows);
+    AssertEqual(true, inside.IsSuccess, "Text turned 90 degrees that lies inside the label must not be blocked as if it were unturned: " + inside.ToUserMessage());
+    var outside = new PrintService().ValidateRows(Turned(80), rows);
+    AssertEqual(false, outside.IsSuccess, "Text turned 90 degrees that runs past the bottom edge must still be blocked");
+    AssertEqual(true, outside.ToUserMessage().Contains("Text extends outside", StringComparison.OrdinalIgnoreCase), "The turned overflow must keep the text-outside explanation");
     return Task.CompletedTask;
 }
 

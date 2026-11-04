@@ -1,5 +1,13 @@
 # ANLAbel Phase 1 Plan
 
+## Sau v0.378
+
+- Kiểm tra trước khi in đo chữ (Text) đã xoay 90°/180°/270° ở đúng chỗ nó in ra: trước đây chữ xoay nằm gọn trong tem
+  vẫn bị chặn "chữ tràn ra ngoài tem" vì bị đo như chưa xoay (gặp khi xoay mẫu 100×70 lên tem 75×100 cho XP-470B).
+  Chữ xoay mà tràn mép thật vẫn bị chặn. Gate `print preflight measures quarter-turned text where it prints`.
+- Còn mở (chưa sửa, báo chủ dự án): mẫu ngang đặt trên khổ dọc của driver không được xoay 90° khi in (bị cắt mép phải,
+  kiểm tra vẫn đạt); Hướng ra giấy Trái→Phải xoay quanh tâm tem nên tem không tròn khổ bị lệch khỏi trang.
+
 ## v0.378 — Menu danh sách Đối tượng cùng thứ tự với menu đối tượng
 
 _Gồm các commit 01/11/2026 (17:29–18:10)._
