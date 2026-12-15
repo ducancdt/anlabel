@@ -1,6 +1,8 @@
 # ANLAbel Phase 1 Plan
 
-## Sau v0.378
+## v0.379 — Kiểm tra trước khi in đo chữ xoay theo đúng vị trí in
+
+_Gồm các commit 04/11/2026 (sửa kiểm tra trước khi in cho chữ xoay 90°/180°/270°) và cập nhật tài liệu view NiceLabel._
 
 - Kiểm tra trước khi in đo chữ (Text) đã xoay 90°/180°/270° ở đúng chỗ nó in ra: trước đây chữ xoay nằm gọn trong tem
   vẫn bị chặn "chữ tràn ra ngoài tem" vì bị đo như chưa xoay (gặp khi xoay mẫu 100×70 lên tem 75×100 cho XP-470B).

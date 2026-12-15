@@ -7,10 +7,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <NuGetAudit>false</NuGetAudit>
-    <Version>0.378</Version>
-    <AssemblyVersion>0.378.0.0</AssemblyVersion>
-    <FileVersion>0.378.0.0</FileVersion>
-    <InformationalVersion>0.378</InformationalVersion>
+    <Version>0.379</Version>
+    <AssemblyVersion>0.379.0.0</AssemblyVersion>
+    <FileVersion>0.379.0.0</FileVersion>
+    <InformationalVersion>0.379</InformationalVersion>
     <ApplicationIcon>anlabel.ico</ApplicationIcon>
     <PublishSingleFile>false</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

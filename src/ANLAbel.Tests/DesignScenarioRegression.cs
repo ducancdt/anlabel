@@ -921,6 +921,9 @@ internal static class DesignScenarioRegression
             var hidden = new LabelObject { Type = ObjectType.Text, Name = "Ẩn", Text = "Ẩn", IsVisible = false, XMm = 3, YMm = 3, WidthMm = 20, HeightMm = 6 };
             viewModel.Template.Objects.Add(hidden);
             viewModel.Template.Objects.Add(new LabelObject { Type = ObjectType.Text, Name = "Thường", Text = "Thường", XMm = 3, YMm = 12, WidthMm = 20, HeightMm = 6 });
+            typeof(ANLAbel.App.ViewModels.MainViewModel)
+                .GetMethod("CommitPendingHistory", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(viewModel, null);
             var list = (ListBox)window.FindName("ObjectBrowserList");
             ((TabControl)window.FindName("WorkspaceTabs")).SelectedIndex = 1;
             // An unshown window lays nothing out: its content is laid out on its own, with the window's resources.
